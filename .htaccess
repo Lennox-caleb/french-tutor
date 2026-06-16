@@ -1,0 +1,19 @@
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /french-tutor/
+</IfModule>
+
+# Protect config files
+<FilesMatch "^(config|functions)\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
